@@ -1,0 +1,55 @@
+# configs/config.yaml
+# ─────────────────────────────────────────────────────────────────────────────
+# Multi-View IDS — Configuration
+# ─────────────────────────────────────────────────────────────────────────────
+
+dataset:
+  kaggle_paths:
+    - /kaggle/input/ids-intrusion-csv
+    - /kaggle/input/cicids2018
+    - /kaggle/input/cicids2017
+  max_rows_per_file: 50000
+  max_total_rows: 200000
+  label_column: Label
+  test_split: 0.25
+  random_state: 42
+
+views:
+  # 2-view architecture: network + flow
+  active: [network, flow]
+
+autoencoder:
+  encoding_dim: 32
+  hidden_dims: [128, 64]
+  dropout_rate: 0.1
+  learning_rate: 0.001
+  epochs: 60
+  batch_size: 512
+  val_split: 0.1
+  early_stop_patience: 8
+
+classifier:
+  # Architecture: Input → 128 → 64 → 32 → N_Classes
+  hidden_dims: [128, 64, 32]
+  dropout_rates: [0.3, 0.2, 0.1]
+  learning_rate: 0.0005
+  epochs: 80
+  batch_size: 512
+  val_split: 0.15
+  early_stop_patience: 10
+
+majority_voting:
+  # Threshold: number of views that must say "Attack" for final label to be Attack
+  # With 2 views: threshold=1 means ANY view saying Attack → Attack (OR logic)
+  #               threshold=2 means BOTH views must say Attack (AND logic)
+  attack_vote_threshold: 1
+
+evaluation:
+  # All plots saved to this directory
+  output_dir: outputs/plots
+  tsne_samples: 3000
+  error_distribution_samples: 5000
+
+output:
+  models_dir: outputs/models
+  results_dir: outputs/results

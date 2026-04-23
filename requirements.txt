@@ -1,0 +1,21 @@
+# requirements.txt
+# ─────────────────────────────────────────────────────────
+# Multi-View IDS — Python Dependencies
+# All packages are pre-installed on Kaggle except imbalanced-learn
+# ─────────────────────────────────────────────────────────
+
+# Core ML
+tensorflow>=2.10.0
+scikit-learn>=1.1.0
+imbalanced-learn>=0.10.0
+
+# Data
+numpy>=1.23.0
+pandas>=1.5.0
+
+# Visualization
+matplotlib>=3.6.0
+seaborn>=0.12.0
+
+# Utilities
+PyYAML>=6.0
